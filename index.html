@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC LAB — Ремонт, чистка и сборка ПК с гарантией</title>
+  <meta name="description" content="Мастерская по ремонту, чистке, апгрейду и сборке игровых и офисных ПК. Диагностика в день обращения, честная смета и гарантия до 12 месяцев." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #14171d;
+      --card: #171a21;
+      --card-hover: #1d212b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f7fa;
+      --text-muted: #9aa3b2;
+      --text-dim: #6f7888;
+      --accent: #ff3b3b;
+      --accent-hover: #ff5252;
+      --accent-soft: rgba(255, 59, 59, 0.12);
+      --accent-glow: rgba(255, 59, 59, 0.28);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --telegram: #2aabee;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --container: 1180px;
+      --header-h: 74px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(800px 420px at 85% -60px, rgba(255, 59, 59, 0.14), transparent 70%),
+        radial-gradient(620px 360px at 5% 15%, rgba(255, 59, 59, 0.06), transparent 70%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 59, 59, 0.25);
+      color: #ff7676;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 28px -8px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(255, 59, 59, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(15, 17, 21, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #b91c1c);
+      box-shadow: 0 6px 18px rgba(255, 59, 59, 0.35);
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .burger:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .burger-lines {
+      width: 20px;
+      height: 14px;
+      position: relative;
+      display: block;
+    }
+
+    .burger-lines span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+      transition: transform 0.22s ease, opacity 0.2s ease, top 0.22s ease;
+    }
+
+    .burger-lines span:nth-child(1) { top: 0; }
+    .burger-lines span:nth-child(2) { top: 6px; }
+    .burger-lines span:nth-child(3) { top: 12px; }
+
+    .burger[aria-expanded="true"] .burger-lines span:nth-child(1) {
+      top: 6px;
+      transform: rotate(45deg);
+    }
+
+    .burger[aria-expanded="true"] .burger-lines span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger[aria-expanded="true"] .burger-lines span:nth-child(3) {
+      top: 6px;
+      transform: rotate(-45deg);
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 95;
+      background: rgba(15, 17, 21, 0.96);
+      backdrop-filter: blur(18px);
+      padding: 24px 20px 32px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav a {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .mobile-nav a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 72px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 18px);
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .stat-box:hover {
+      border-color: rgba(255, 59, 59, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .stat-num {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Hero Diagnostic Panel */
+    .hero-panel {
+      background: linear-gradient(160deg, #1b1f29 0%, #14171e 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255, 59, 59, 0.24), transparent 70%);
+      pointer-events: none;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #4ade80;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .panel-metrics {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-row {
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .metric-head span:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-head strong {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), #ff7a59);
+    }
+
+    .panel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .panel-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(255, 59, 59, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .service-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 59, 59, 0.22);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .price-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .service-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .service-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .service-picks {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-link {
+      color: #ff7676;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      transition: color var(--transition);
+    }
+
+    .service-link:hover {
+      color: #fff;
+    }
+
+    .service-link.is-picked {
+      color: #4ade80;
+    }
+
+    .service-link-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+    }
+
+    .service-link-sub:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .service-link-sub.is-picked {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--success-soft);
+      color: #4ade80;
+    }
+
+    /* Calculator */
+    .calc-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .calc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .calc-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+      transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+    }
+
+    .calc-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .calc-item.is-selected {
+      border-color: var(--accent);
+      background: rgba(255, 59, 59, 0.08);
+    }
+
+    .calc-item.is-flash {
+      box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.25);
+    }
+
+    .calc-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .calc-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .calc-item.is-selected .calc-check {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .calc-check svg {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .calc-item.is-selected .calc-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .calc-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .calc-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .calc-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      align-items: center;
+    }
+
+    .calc-meta strong {
+      color: #ff7676;
+    }
+
+    .calc-extra-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .calc-summary {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-total {
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .summary-total span {
+      color: var(--accent);
+    }
+
+    .summary-selected {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      min-height: 76px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .summary-row span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .summary-row strong {
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .summary-empty {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .summary-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    .calc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .step-card:hover {
+      border-color: rgba(255, 59, 59, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 59, 59, 0.25);
+      color: #ff7676;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      color: #ffb800;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: #d6dce6;
+      line-height: 1.6;
+    }
+
+    .review-author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .review-author strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .review-author span {
+      color: var(--text-muted);
+    }
+
+    .review-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card, .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field textarea {
+      min-height: 116px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.16);
+    }
+
+    .field.has-error input,
+    .field.has-error textarea {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+    }
+
+    .error-msg {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ff6b6b;
+      min-height: 16px;
+      display: none;
+    }
+
+    .field.has-error .error-msg {
+      display: block;
+    }
+
+    .demo-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .form-success {
+      display: none;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--success-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 4px;
+    }
+
+    .form-success.is-visible {
+      display: flex;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(165deg, #191d26 0%, #14171d 100%);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition);
+    }
+
+    .info-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .info-val {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    a.info-val:hover {
+      color: #ff7676;
+    }
+
+    .messengers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      max-width: 360px;
+      background: #1b2029;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 42px;
+      background: #0c0e12;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-hours {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .calc-wrap,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .calc-summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav,
+      .header-cta-desktop {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero {
+        padding: 36px 0 52px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .calc-list,
+      .steps-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .calc-wrap,
+      .contact-card,
+      .info-card,
+      .service-card {
+        padding: 20px;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="PC LAB — На главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+          </svg>
+        </span>
+        PC <span>LAB</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#calculator" class="nav-link">Прайс</a>
+        <a href="#steps" class="nav-link">Как работаем</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta-desktop">Оставить заявку</a>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#services" class="mobile-link">Услуги</a>
+      <a href="#calculator" class="mobile-link">Прайс и калькулятор</a>
+      <a href="#steps" class="mobile-link">Как работаем</a>
+      <a href="#reviews" class="mobile-link">Отзывы</a>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="#contact" class="btn btn-primary mobile-link">Оставить заявку</a>
+      <a href="https://t.me/pclab_demo" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        Написать в Telegram (демо)
+      </a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Мастерская игровых и рабочих ПК
+          </div>
+          <h1 class="hero-title">Ремонт, чистка и апгрейд ПК <span>с гарантией</span></h1>
+          <p class="hero-subtitle">
+            Диагностика в день обращения, подбор комплектующих под ваш бюджет, чистая установка и настройка Windows без лишнего мусора.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8.01" y2="10" />
+                <line x1="12" y1="10" x2="12.01" y2="10" />
+                <line x1="16" y1="10" x2="16.01" y2="10" />
+                <line x1="8" y1="14" x2="8.01" y2="14" />
+                <line x1="12" y1="14" x2="12.01" y2="14" />
+                <line x1="16" y1="14" x2="16.01" y2="14" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+                <line x1="16" y1="18" x2="16.01" y2="18" />
+              </svg>
+              Рассчитать стоимость
+            </a>
+            <a href="https://t.me/pclab_demo" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: var(--telegram);">
+                <path d="M21.94 4.66c.29-1.22-.45-1.7-1.58-1.28L2.98 10.1c-1.18.47-1.17 1.13-.21 1.42l4.46 1.39 10.33-6.51c.49-.3.93-.14.57.18l-8.37 7.55-.32 4.74c.47 0 .68-.21.94-.46l2.26-2.2 4.7 3.47c.87.48 1.49.23 1.71-.8l2.89-13.62z" />
+              </svg>
+              Написать в Telegram
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">300<span>+</span></div>
+              <div class="stat-label">собранных игровых и рабочих сборок</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">до <span>12</span> мес.</div>
+              <div class="stat-label">гарантия на все выполненные работы</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">от <span>30</span> мин</div>
+              <div class="stat-label">экспресс-диагностика в день обращения</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Показатели стресс-тестирования после обслуживания">
+          <div class="panel-top">
+            <div class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff3b3b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+              Контроль после обслуживания
+            </div>
+            <span class="status-pill">OCCT · FurMark OK</span>
+          </div>
+
+          <div class="panel-metrics">
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>Снижение температуры GPU/CPU</span>
+                <strong>−14 °C</strong>
+              </div>
+              <div class="bar"><div class="bar-fill" style="width: 82%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>Акустический комфорт (вентиляторы)</span>
+                <strong>−35% шума</strong>
+              </div>
+              <div class="bar"><div class="bar-fill" style="width: 74%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>Качество кабель-менеджмента</span>
+                <strong>100%</strong>
+              </div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="panel-tags">
+            <span class="panel-tag">PTM7950 / MX-6</span>
+            <span class="panel-tag">Тесты под нагрузкой</span>
+            <span class="panel-tag">Фотоотчёт этапов</span>
+            <span class="panel-tag">Без скрытых доплат</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Услуги мастерской</span>
+          <h2 class="section-title">Решаем задачи любой сложности</h2>
+          <p class="section-desc">Работаем аккуратно с игровыми системами, рабочими станциями и офисными компьютерами. Любую услугу можно сразу добавить в расчёт стоимости.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 12c0-3 2.5-5.5 5.5-5.5S23 9 23 12c0 2-1.5 3.5-3.5 3.5-1.5 0-2.5-1-2.5-2.5" />
+                    <path d="M12 12c0 3-2.5 5.5-5.5 5.5S1 15 1 12c0-2 1.5-3.5 3.5-3.5 1.5 0 2.5 1 2.5 2.5" />
+                    <path d="M12 12c-3 0-5.5-2.5-5.5-5.5S9 1 12 1c2 0 3.5 1.5 3.5 3.5 0 1.5-1 2.5-2.5 2.5" />
+                    <path d="M12 12c3 0 5.5 2.5 5.5 5.5S15 23 12 23c-2 0-3.5-1.5-3.5-3.5 0-1.5 1-2.5 2.5-2.5" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 1 500 ₽</span>
+              </div>
+              <h3 class="service-title">Чистка от пыли и замена термопасты / термопрокладок</h3>
+              <p class="service-desc">Полная продувка корпуса и радиаторов, чистка вентиляторов, нанесение высокоэффективной термопасты и замена прокладок на видеокарте.</p>
+            </div>
+            <div class="service-footer">
+              <span>1–2 часа · Тест температур</span>
+              <div class="service-picks">
+                <button type="button" class="service-link-sub" data-pick="pads">+ прокладки</button>
+                <button type="button" class="service-link" data-pick="cleaning">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" />
+                    <path d="M8 6h8M8 10h8M12 16v2" />
+                    <circle cx="12" cy="14" r="1" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 3 500 ₽</span>
+              </div>
+              <h3 class="service-title">Сборка ПК под ключ под ваш бюджет</h3>
+              <p class="service-desc">Подбор совместимых комплектующих без переплаты за маркетинг, аккуратная укладка кабелей, настройка BIOS, XMP/EXPO и стресс-тестирование.</p>
+            </div>
+            <div class="service-footer">
+              <span>1 день · Гарантия 12 мес.</span>
+              <div class="service-picks">
+                <button type="button" class="service-link" data-pick="build">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                    <path d="M9 8h6M9 12h4" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 1 200 ₽</span>
+              </div>
+              <h3 class="service-title">Установка и оптимизация Windows + драйверы</h3>
+              <p class="service-desc">Чистый официальный образ Windows 10/11, удаление телеметрии и фонового мусора, свежие драйверы чипсета/видеокарты и базовый софт.</p>
+            </div>
+            <div class="service-footer">
+              <span>1–1.5 часа · Без мусора</span>
+              <div class="service-picks">
+                <button type="button" class="service-link" data-pick="windows">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 1 000 ₽</span>
+              </div>
+              <h3 class="service-title">Диагностика и ремонт комплектующих</h3>
+              <p class="service-desc">Находим причину синих экранов, перезагрузок, отсутствия изображения и шума. Ремонт цепей питания, замена БП, разъёмов и охлаждения.</p>
+            </div>
+            <div class="service-footer">
+              <span>От 30 мин · Точная смета</span>
+              <div class="service-picks">
+                <button type="button" class="service-link-sub" data-pick="urgent">+ срочно</button>
+                <button type="button" class="service-link" data-pick="repair">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v10M8 6l4-4 4 4" />
+                    <rect x="4" y="14" width="16" height="8" rx="2" />
+                    <path d="M8 18h.01M12 18h4" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 1 800 ₽</span>
+              </div>
+              <h3 class="service-title">Апгрейд старого ПК (подбор CPU, GPU, SSD, ОЗУ)</h3>
+              <p class="service-desc">Ускорим ваш текущий компьютер в 2–4 раза: подберём совместимый процессор, видеокарту, NVMe SSD и память с проверкой блока питания.</p>
+            </div>
+            <div class="service-footer">
+              <span>2–3 часа · Перенос данных</span>
+              <div class="service-picks">
+                <button type="button" class="service-link" data-pick="upgrade">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon-row">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20V10M18 20V4M6 20v-4" />
+                  </svg>
+                </div>
+                <span class="price-pill">от 1 000 ₽</span>
+              </div>
+              <h3 class="service-title">Настройка BIOS, кривых кулеров и андервольтинг</h3>
+              <p class="service-desc">Уменьшим нагрев и шум без потери FPS: грамотно настроим кривые вентиляторов, напряжение CPU/GPU и профили оперативной памяти.</p>
+            </div>
+            <div class="service-footer">
+              <span>1 час · Тишина под нагрузкой</span>
+              <div class="service-picks">
+                <button type="button" class="service-link" data-pick="tuning">В расчёт →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Прозрачный прайс</span>
+          <h2 class="section-title">Онлайн-калькулятор стоимости</h2>
+          <p class="section-desc">Отметьте нужные услуги и доп. опции — сумма пересчитается мгновенно. Итоговый расчёт можно в один клик перенести в заявку.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-list" id="calcList">
+            <label class="calc-item" data-id="cleaning" data-name="Чистка от пыли и замена термопасты" data-price="1500">
+              <input type="checkbox" value="1500" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Чистка от пыли и замена термопасты</span>
+                <span class="calc-meta"><strong>1 500 ₽</strong> · ~1.5 часа</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="pads" data-name="Замена термопрокладок видеокарты" data-price="1200">
+              <input type="checkbox" value="1200" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Замена термопрокладок видеокарты</span>
+                <span class="calc-meta"><strong>1 200 ₽</strong> <span class="calc-extra-tag">Доп. опция</span></span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="build" data-name="Сборка ПК под ключ с укладкой кабелей" data-price="3500">
+              <input type="checkbox" value="3500" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Сборка ПК под ключ с укладкой кабелей</span>
+                <span class="calc-meta"><strong>3 500 ₽</strong> · стресс-тест</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="windows" data-name="Установка и оптимизация Windows + драйверы" data-price="1200">
+              <input type="checkbox" value="1200" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Установка и оптимизация Windows + драйверы</span>
+                <span class="calc-meta"><strong>1 200 ₽</strong> · без мусора</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="repair" data-name="Диагностика и ремонт комплектующих" data-price="1000">
+              <input type="checkbox" value="1000" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Диагностика и ремонт комплектующих</span>
+                <span class="calc-meta"><strong>1 000 ₽</strong> · 0 ₽ при ремонте</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="upgrade" data-name="Апгрейд ПК (подбор и монтаж CPU/GPU/SSD/ОЗУ)" data-price="1800">
+              <input type="checkbox" value="1800" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Апгрейд ПК (подбор и монтаж деталей)</span>
+                <span class="calc-meta"><strong>1 800 ₽</strong> · тест совместимости</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="tuning" data-name="Настройка BIOS, кривых кулеров и андервольтинг" data-price="1000">
+              <input type="checkbox" value="1000" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Настройка BIOS, кривых кулеров и андервольтинг</span>
+                <span class="calc-meta"><strong>1 000 ₽</strong> · тишина и стабильность</span>
+              </span>
+            </label>
+
+            <label class="calc-item" data-id="urgent" data-name="Срочный приоритет в день обращения" data-price="900">
+              <input type="checkbox" value="900" />
+              <span class="calc-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="calc-info">
+                <span class="calc-name">Срочный приоритет в день обращения</span>
+                <span class="calc-meta"><strong>900 ₽</strong> <span class="calc-extra-tag">Доп. опция</span></span>
+              </span>
+            </label>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div>
+              <div class="summary-label">Примерная стоимость работ</div>
+              <div class="summary-total" id="calcTotal">0 <span>₽</span></div>
+            </div>
+
+            <div class="summary-selected" id="calcSelectedList">
+              <p class="summary-empty">Выберите одну или несколько услуг слева, чтобы увидеть расчёт.</p>
+            </div>
+
+            <p class="summary-note">
+              Расчёт ориентировочный. Точная цена фиксируется мастером после бесплатного осмотра и не меняется в процессе.
+            </p>
+
+            <div class="calc-actions">
+              <button type="button" class="btn btn-primary" id="sendCalcBtn">
+                Отправить расчёт
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetCalcBtn">
+                Сбросить выбор
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Как работаем</span>
+          <h2 class="section-title">Понятный процесс без сюрпризов</h2>
+          <p class="section-desc">Вы всегда знаете, что происходит с компьютером и за что именно платите.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Заявка</h3>
+            <p class="step-desc">Оставляете заявку на сайте или пишете в Telegram. Консультируем по задаче и согласовываем удобное время.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Диагностика и согласование цены</h3>
+            <p class="step-desc">Проверяем комплектующие от 30 минут, называем причину и фиксируем итоговую стоимость до начала работ.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Работа</h3>
+            <p class="step-desc">Проводим чистку, сборку, ремонт или настройку системы. При желании отправляем фото и видео отчёт в мессенджер.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Проверка при вас и оплата</h3>
+            <p class="step-desc">Запускаем тесты температур и нагрузки прямо при вас, выдаём гарантийный талон до 12 месяцев. Оплата только после проверки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Отзывы клиентов</span>
+          <h2 class="section-title">Реальный опыт владельцев ПК</h2>
+          <p class="section-desc">Нас рекомендуют за аккуратную сборку, честную диагностику и заметное снижение температур.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-text" style="margin-top: 12px;">
+                «Принёс RTX 3080 с температурой хотспота под 98 °C и гудящими кулерами. Через два часа забрал карту после чистки и замены термопрокладок — под нагрузкой держит 69 °C и тишина.»
+              </p>
+            </div>
+            <div class="review-author">
+              <div>
+                <strong>Артём К.</strong>
+                <span>Игровой ПК</span>
+              </div>
+              <span class="review-tag">Чистка и ТО</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-text" style="margin-top: 12px;">
+                «Помогли подобрать сборку под 3D-рендер и игры в заданный бюджет, сэкономили около 15 тысяч на лишней подсветке в пользу более быстрого SSD. Кабели уложены идеально.»
+              </p>
+            </div>
+            <div class="review-author">
+              <div>
+                <strong>Дмитрий В.</strong>
+                <span>Рабочая станция</span>
+              </div>
+              <span class="review-tag">Сборка под ключ</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-text" style="margin-top: 12px;">
+                «Компьютер сам выключался в играх. В другом месте предлагали менять материнку, в PC LAB за 40 минут выяснили, что проблема в блоке питания. Быстро заменили, всё летает.»
+              </p>
+            </div>
+            <div class="review-author">
+              <div>
+                <strong>Елена М.</strong>
+                <span>Диагностика и апгрейд</span>
+              </div>
+              <span class="review-tag">Ремонт БП</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form & Details -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Связь с мастером</span>
+          <h2 class="section-title">Оставить заявку на диагностику или сборку</h2>
+          <p class="section-desc">Ответим в течение 10–15 минут в рабочее время, подскажем по стоимости и запишем на удобный час.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <form class="form" id="orderForm" novalidate>
+              <div class="field" id="fieldName">
+                <label for="inputName">Ваше имя *</label>
+                <input type="text" id="inputName" name="name" placeholder="Например, Алексей" autocomplete="name" required />
+                <span class="error-msg" id="errorName">Введите имя (минимум 2 символа)</span>
+              </div>
+
+              <div class="field" id="fieldContact">
+                <label for="inputContact">Телефон или ник в Telegram *</label>
+                <input type="text" id="inputContact" name="contact" placeholder="+7 (495) 000-00-00 или @pclab_demo" required />
+                <span class="error-msg" id="errorContact">Укажите корректный телефон (от 10 цифр) или ник вида @username</span>
+              </div>
+
+              <div class="field" id="fieldProblem">
+                <label for="inputProblem">Описание проблемы или задачи *</label>
+                <textarea id="inputProblem" name="problem" placeholder="Например: шумит видеокарта, нужна чистка, или сборка ПК под бюджет 120 000 ₽" required></textarea>
+                <span class="error-msg" id="errorProblem">Опишите задачу или симптомы (минимум 8 символов)</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                Отправить заявку
+              </button>
+
+              <p class="demo-hint">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>Демо-режим для портфолио: форма проверяет поля и имитирует отправку заявки локально без отправки данных на сервер.</span>
+              </p>
+
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <div>
+                  <strong style="display: block; color: #fff; font-size: 15px;">Заявка принята (демо)!</strong>
+                  <p style="font-size: 13px; color: #c7f9d4; margin-top: 3px;" id="formSuccessText">
+                    Заявка оформлена в демонстрационном режиме без отправки на сервер.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="info-card">
+            <div>
+              <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">
+                Контакты PC LAB <span class="demo-badge">Демо-данные</span>
+              </h3>
+              <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px;">
+                Принимаем технику в мастерской и консультируем онлайн без выходных. Ниже указаны демонстрационные контакты для портфолио.
+              </p>
+
+              <div class="info-list">
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="info-label">Телефон мастерской (демо)</div>
+                    <a href="tel:+74950000000" class="info-val">+7 (495) 000-00-00</a>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="info-label">График работы</div>
+                    <div class="info-val">Ежедневно с 10:00 до 21:00</div>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="info-label">Адрес приёма ПК (демо)</div>
+                    <div class="info-val">ул. Примерная, д. 14, офис 204</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label" style="margin-bottom: 10px;">Быстрая связь (демо-ссылки)</div>
+              <div class="messengers">
+                <a href="https://t.me/pclab_demo" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: var(--telegram);" aria-hidden="true">
+                    <path d="M21.94 4.66c.29-1.22-.45-1.7-1.58-1.28L2.98 10.1c-1.18.47-1.17 1.13-.21 1.42l4.46 1.39 10.33-6.51c.49-.3.93-.14.57.18l-8.37 7.55-.32 4.74c.47 0 .68-.21.94-.46l2.26-2.2 4.7 3.47c.87.48 1.49.23 1.71-.8l2.89-13.62z" />
+                  </svg>
+                  @pclab_demo
+                </a>
+                <a href="https://wa.me/74950000000" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                  WhatsApp (демо)
+                </a>
+                <a href="mailto:hello@pclab-demo.example" class="social-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  Email (демо)
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="#top" class="logo" style="font-size: 18px;">
+          <span class="logo-mark" style="width: 30px; height: 30px;" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+            </svg>
+          </span>
+          PC <span>LAB</span>
+        </a>
+        <div class="footer-hours">График работы: ежедневно 10:00 – 21:00 · © <span id="yearNow"></span> PC LAB (портфолио-демо)</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://t.me/pclab_demo" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color: var(--telegram);" aria-hidden="true">
+            <path d="M21.94 4.66c.29-1.22-.45-1.7-1.58-1.28L2.98 10.1c-1.18.47-1.17 1.13-.21 1.42l4.46 1.39 10.33-6.51c.49-.3.93-.14.57.18l-8.37 7.55-.32 4.74c.47 0 .68-.21.94-.46l2.26-2.2 4.7 3.47c.87.48 1.49.23 1.71-.8l2.89-13.62z" />
+          </svg>
+          Telegram
+        </a>
+        <a href="https://wa.me/74950000000" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          WhatsApp
+        </a>
+        <a href="#contact" class="social-pill">Оставить заявку</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+    <div>
+      <strong style="display: block; font-size: 14px;" id="toastTitle">Готово</strong>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px;" id="toastBody"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const formatRub = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+      // Footer year
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Mobile burger menu
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function setMenuOpen(open) {
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileMenu.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = burgerBtn.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          setMenuOpen(false);
+        }
+      });
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastBody = document.getElementById('toastBody');
+      let toastTimer = null;
+
+      function showToast(title, body) {
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 4200);
+      }
+
+      // Interactive calculator & service quick-picks sync
+      const calcItems = Array.from(document.querySelectorAll('.calc-item'));
+      const pickButtons = Array.from(document.querySelectorAll('[data-pick]'));
+      const calcTotalEl = document.getElementById('calcTotal');
+      const calcSelectedList = document.getElementById('calcSelectedList');
+      const sendCalcBtn = document.getElementById('sendCalcBtn');
+      const resetCalcBtn = document.getElementById('resetCalcBtn');
+
+      // Form elements
+      const form = document.getElementById('orderForm');
+      const fieldName = document.getElementById('fieldName');
+      const fieldContact = document.getElementById('fieldContact');
+      const fieldProblem = document.getElementById('fieldProblem');
+      const inputName = document.getElementById('inputName');
+      const inputContact = document.getElementById('inputContact');
+      const inputProblem = document.getElementById('inputProblem');
+      const submitBtn = document.getElementById('submitBtn');
+      const formSuccess = document.getElementById('formSuccess');
+      const formSuccessText = document.getElementById('formSuccessText');
+
+      function syncServiceButtons(selectedIds) {
+        pickButtons.forEach((btn) => {
+          const id = btn.getAttribute('data-pick');
+          const active = selectedIds.has(id);
+          btn.classList.toggle('is-picked', active);
+
+          if (btn.classList.contains('service-link')) {
+            btn.textContent = active ? '✓ В расчёте' : 'В расчёт →';
+          } else if (btn.classList.contains('service-link-sub')) {
+            if (id === 'pads') btn.textContent = active ? '✓ прокладки' : '+ прокладки';
+            if (id === 'urgent') btn.textContent = active ? '✓ срочно' : '+ срочно';
+          }
+        });
+      }
+
+      function updateCalculator() {
+        let total = 0;
+        const selected = [];
+        const selectedIds = new Set();
+
+        calcItems.forEach((item) => {
+          const checkbox = item.querySelector('input[type="checkbox"]');
+          const checked = checkbox.checked;
+          item.classList.toggle('is-selected', checked);
+          if (checked) {
+            const price = Number(item.dataset.price || 0);
+            total += price;
+            selected.push({ name: item.dataset.name, price });
+            selectedIds.add(item.dataset.id);
+          }
+        });
+
+        calcTotalEl.innerHTML = `${total.toLocaleString('ru-RU')} <span>₽</span>`;
+
+        if (selected.length === 0) {
+          calcSelectedList.innerHTML = '<p class="summary-empty">Выберите одну или несколько услуг слева, чтобы увидеть расчёт.</p>';
+        } else {
+          calcSelectedList.innerHTML = selected
+            .map(
+              (s) =>
+                `<div class="summary-row"><span>${s.name}</span><strong>${formatRub(s.price)}</strong></div>`
+            )
+            .join('');
+        }
+
+        syncServiceButtons(selectedIds);
+        return { total, selected };
+      }
+
+      calcItems.forEach((item) => {
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', updateCalculator);
+      });
+
+      resetCalcBtn.addEventListener('click', () => {
+        calcItems.forEach((item) => {
+          item.querySelector('input[type="checkbox"]').checked = false;
+        });
+        updateCalculator();
+      });
+
+      // Quick pick from service cards
+      pickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-pick');
+          const targetItem = calcItems.find((el) => el.dataset.id === id);
+          if (targetItem) {
+            const cb = targetItem.querySelector('input[type="checkbox"]');
+            cb.checked = true;
+            updateCalculator();
+            targetItem.classList.add('is-flash');
+            setTimeout(() => targetItem.classList.remove('is-flash'), 650);
+          }
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function setFieldError(fieldEl, hasError) {
+        fieldEl.classList.toggle('has-error', hasError);
+        const input = fieldEl.querySelector('input, textarea');
+        if (input) input.setAttribute('aria-invalid', String(hasError));
+      }
+
+      function clearFieldError(fieldEl) {
+        setFieldError(fieldEl, false);
+      }
+
+      // Transfer calculator result to form
+      sendCalcBtn.addEventListener('click', () => {
+        const { total, selected } = updateCalculator();
+        if (selected.length === 0) {
+          showToast('Выберите услуги', 'Отметьте хотя бы одну услугу в калькуляторе перед отправкой.');
+          return;
+        }
+        const lines = selected.map((s) => `• ${s.name} (${formatRub(s.price)})`).join('\n');
+        inputProblem.value = `Расчёт из калькулятора:\n${lines}\nОриентировочно: ${formatRub(total)}`;
+        clearFieldError(fieldProblem);
+        formSuccess.classList.remove('is-visible');
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => inputName.focus(), 450);
+        showToast('Расчёт добавлен в заявку', 'Укажите имя и контакт для подтверждения.');
+      });
+
+      function validateContact(val) {
+        const trimmed = val.trim();
+        const isTelegram = /^@[a-zA-Z0-9_]{4,32}$/.test(trimmed) || /^(https?:\/\/)?t\.me\/[a-zA-Z0-9_]{4,32}$/i.test(trimmed);
+        const digits = trimmed.replace(/\D/g, '');
+        const isPhone = digits.length >= 10 && digits.length <= 15;
+        return isTelegram || isPhone;
+      }
+
+      // Hide previous submission banner & clear field error on any new input
+      [
+        [inputName, fieldName],
+        [inputContact, fieldContact],
+        [inputProblem, fieldProblem]
+      ].forEach(([input, field]) => {
+        input.addEventListener('input', () => {
+          if (formSuccess.classList.contains('is-visible')) {
+            formSuccess.classList.remove('is-visible');
+          }
+          if (field.classList.contains('has-error')) {
+            clearFieldError(field);
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formSuccess.classList.remove('is-visible');
+
+        const nameVal = inputName.value.trim();
+        const contactVal = inputContact.value.trim();
+        const problemVal = inputProblem.value.trim();
+
+        const nameInvalid = nameVal.length < 2;
+        const contactInvalid = !validateContact(contactVal);
+        const problemInvalid = problemVal.length < 8;
+
+        setFieldError(fieldName, nameInvalid);
+        setFieldError(fieldContact, contactInvalid);
+        setFieldError(fieldProblem, problemInvalid);
+
+        if (nameInvalid || contactInvalid || problemInvalid) {
+          const firstBad = form.querySelector('.has-error input, .has-error textarea');
+          if (firstBad) firstBad.focus();
+          return;
+        }
+
+        // Demo submission without page reload or backend call
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Отправка...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+
+          formSuccessText.textContent = `${nameVal}, заявка (демо-режим) оформлена! Контакт для связи: ${contactVal}. Реальные данные на сервер не отправляются.`;
+          formSuccess.classList.add('is-visible');
+          showToast('Заявка оформлена (демо)', `Проверка формы пройдена, контакт: ${contactVal}.`);
+          form.reset();
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>

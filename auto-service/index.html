@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГаражПро — Городской автосервис и плановое ТО с гарантией</title>
+  <meta
+    name="description"
+    content="Технологичный автосервис «ГаражПро»: плановое ТО, компьютерная диагностика, ремонт ходовой, двигателя и КПП, шиномонтаж. Честная смета до начала работ и фотоотчёт в мессенджер."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <!-- Шапка сайта -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="ГаражПро — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2" />
+            <path d="M9 14L18 9L27 14V25H23V17H13V25H9V14Z" fill="currentColor" />
+            <rect x="15" y="20" width="6" height="5" rx="1" fill="#F97316" />
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">ГаражПро</span>
+          <span class="logo-sub">СТО полного цикла</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#services">Услуги и цены</a></li>
+          <li><a class="nav-link" href="#calculator">Калькулятор ТО</a></li>
+          <li><a class="nav-link" href="#advantages">Преимущества</a></li>
+          <li><a class="nav-link" href="#reviews">Отзывы</a></li>
+          <li><a class="nav-link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#booking-form-card" id="header-book-btn">
+          Записаться на сервис
+        </a>
+        <button
+          class="burger-btn"
+          id="burger-btn"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a class="mobile-nav-link" href="#services">Услуги и цены</a>
+        <a class="mobile-nav-link" href="#calculator">Калькулятор ТО</a>
+        <a class="mobile-nav-link" href="#advantages">Преимущества</a>
+        <a class="mobile-nav-link" href="#reviews">Отзывы</a>
+        <a class="mobile-nav-link" href="#contacts">Контакты</a>
+        <a class="btn btn-primary mobile-book-btn" href="#booking-form-card">
+          Записаться на сервис
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Первый экран (Hero) -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>6 постов · Дилерская диагностика · Ежедневно 08:30–21:00</span>
+          </div>
+
+          <h1 class="hero-title">
+            Техническое обслуживание и ремонт авто <span class="text-accent">без скрытых доплат</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Работаем по заводским регламентам с автомобилями европейских, азиатских и отечественных марок.
+            Вы знаете точную стоимость до подъёма машины и видите каждый этап ремонта.
+          </p>
+
+          <ul class="hero-usp-list" aria-label="Ключевые гарантии">
+            <li class="hero-usp-item">
+              <span class="usp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <strong>Гарантия на работы 12 месяцев</strong>
+                <span>Официальный заказ-наряд и чек, гарантия до 20 000 км пробега</span>
+              </div>
+            </li>
+            <li class="hero-usp-item">
+              <span class="usp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <path d="M8 7h8M8 11h8M8 15h5" />
+                </svg>
+              </span>
+              <div>
+                <strong>Честная смета до начала ремонта</strong>
+                <span>Фиксируем перечень работ и цену — никаких сюрпризов при выдаче</span>
+              </div>
+            </li>
+            <li class="hero-usp-item">
+              <span class="usp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </span>
+              <div>
+                <strong>Фотоотчёт в мессенджер</strong>
+                <span>Присылаем фото снятых деталей, замеров и новых расходников</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#calculator">
+              Рассчитать стоимость
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#services">
+              Посмотреть прайс
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="telemetry-panel">
+            <div class="telemetry-header">
+              <div class="telemetry-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="telemetry-tag">DIAGNOSTIC BAY · POST #01–06</span>
+            </div>
+
+            <div class="telemetry-svg-wrap">
+              <svg viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-car-svg">
+                <defs>
+                  <linearGradient id="carStroke" x1="40" y1="80" x2="420" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F97316" />
+                    <stop offset="55%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#94A3B8" />
+                  </linearGradient>
+                  <linearGradient id="liftBeam" x1="80" y1="226" x2="380" y2="226" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#334155" />
+                    <stop offset="50%" stop-color="#F97316" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#334155" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Сетка -->
+                <g stroke="#2A313D" stroke-width="1">
+                  <line x1="20" y1="50" x2="440" y2="50" stroke-dasharray="4 4" />
+                  <line x1="20" y1="110" x2="440" y2="110" stroke-dasharray="4 4" />
+                  <line x1="20" y1="170" x2="440" y2="170" stroke-dasharray="4 4" />
+                  <line x1="115" y1="20" x2="115" y2="255" stroke-dasharray="4 4" />
+                  <line x1="230" y1="20" x2="230" y2="255" stroke-dasharray="4 4" />
+                  <line x1="345" y1="20" x2="345" y2="255" stroke-dasharray="4 4" />
+                </g>
+
+                <!-- Подъёмник -->
+                <rect x="65" y="220" width="330" height="8" rx="4" fill="url(#liftBeam)" />
+                <rect x="135" y="228" width="14" height="32" rx="2" fill="#2A323F" />
+                <rect x="311" y="228" width="14" height="32" rx="2" fill="#2A323F" />
+                <rect x="118" y="256" width="48" height="6" rx="2" fill="#475569" />
+                <rect x="294" y="256" width="48" height="6" rx="2" fill="#475569" />
+
+                <!-- Контур автомобиля -->
+                <path
+                  d="M66 172C66 154 74 142 94 136L138 126L184 86C196 77 212 73 236 73H298C322 73 340 81 356 97L388 130L412 138C423 142 428 152 428 166V180C428 188 422 193 413 193H392C390 171 372 154 350 154C328 154 310 171 308 193H164C162 171 144 154 122 154C100 154 82 171 80 193H72C68 193 66 189 66 184V172Z"
+                  fill="#1E242E"
+                  stroke="url(#carStroke)"
+                  stroke-width="2.5"
+                />
+
+                <!-- Остекление -->
+                <path
+                  d="M156 124L194 90C202 84 214 81 232 81H254V124H156Z"
+                  fill="#13171F"
+                  stroke="#475569"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M266 81H296C315 81 330 88 344 102L364 124H266V81Z"
+                  fill="#13171F"
+                  stroke="#475569"
+                  stroke-width="1.5"
+                />
+
+                <!-- Колёса и тормозные диски -->
+                <circle cx="122" cy="193" r="31" fill="#12161C" stroke="#64748B" stroke-width="3" />
+                <circle cx="122" cy="193" r="18" fill="#1F2631" stroke="#F97316" stroke-width="2" />
+                <circle cx="122" cy="193" r="6" fill="#F97316" />
+
+                <circle cx="350" cy="193" r="31" fill="#12161C" stroke="#64748B" stroke-width="3" />
+                <circle cx="350" cy="193" r="18" fill="#1F2631" stroke="#F97316" stroke-width="2" />
+                <circle cx="350" cy="193" r="6" fill="#F97316" />
+
+                <!-- Контрольные точки диагностики -->
+                <circle cx="98" cy="147" r="4" fill="#F59E0B" />
+                <path d="M98 147L68 108H32" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3 3" />
+                <rect x="20" y="90" width="62" height="22" rx="4" fill="#181D26" stroke="#334155" />
+                <text x="51" y="104" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">OBD-II OK</text>
+
+                <circle cx="266" cy="156" r="4" fill="#F97316" />
+                <path d="M266 156L294 46H376" stroke="#F97316" stroke-width="1.2" stroke-dasharray="3 3" />
+                <rect x="306" y="28" width="124" height="22" rx="4" fill="#181D26" stroke="#F97316" stroke-opacity="0.6" />
+                <text x="368" y="42" fill="#FBBF24" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">3D РАЗВАЛ · ±0.02°</text>
+              </svg>
+            </div>
+
+            <div class="telemetry-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Средний стаж мастеров</span>
+                <span class="metric-value">9+ лет</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Запчасти на складе</span>
+                <span class="metric-value">1 400+ поз.</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Средний рейтинг</span>
+                <span class="metric-value">4.9 / 5.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок «Услуги и прайс» -->
+    <section class="section section--services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Прозрачный прайс-лист</span>
+            <h2 class="section-title">Услуги и стоимость работ</h2>
+            <p class="section-desc">
+              Выберите нужные позиции и добавьте их в калькулятор — итоговая сумма автоматически пересчитается с учётом класса автомобиля.
+            </p>
+          </div>
+          <div class="services-counter" id="services-counter" aria-live="polite">
+            Показано услуг: <strong id="services-count-num">15</strong>
+          </div>
+        </div>
+
+        <div class="services-controls">
+          <div class="category-tabs" id="service-categories" role="tablist" aria-label="Категории услуг">
+            <button class="cat-tab is-active" type="button" role="tab" aria-selected="true" data-category="all">
+              Все услуги
+            </button>
+            <button class="cat-tab" type="button" role="tab" aria-selected="false" data-category="to">
+              Плановое ТО
+            </button>
+            <button class="cat-tab" type="button" role="tab" aria-selected="false" data-category="diagnostics">
+              Диагностика и электрика
+            </button>
+            <button class="cat-tab" type="button" role="tab" aria-selected="false" data-category="chassis">
+              Ходовая и тормоза
+            </button>
+            <button class="cat-tab" type="button" role="tab" aria-selected="false" data-category="engine">
+              Двигатель и КПП
+            </button>
+            <button class="cat-tab" type="button" role="tab" aria-selected="false" data-category="tires">
+              Шиномонтаж
+            </button>
+          </div>
+
+          <div class="search-field-wrap">
+            <label class="sr-only" for="service-search">Поиск услуги по названию</label>
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" />
+              <path d="m14 14 4 4" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="service-search"
+              class="search-input"
+              placeholder="Поиск услуги (например: масло, колодки, ГРМ)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="service-search-clear"
+              class="search-clear-btn"
+              aria-label="Очистить поиск"
+              hidden
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <!-- Светлые карточки услуг на тёмно-графитовом фоне -->
+        <div class="services-grid" id="services-grid"></div>
+
+        <div class="services-empty" id="services-empty" hidden>
+          <p class="services-empty-title">По вашему запросу услуги не найдены</p>
+          <p class="services-empty-text">Попробуйте изменить ключевое слово или сбросить фильтр категорий.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">
+            Показать все услуги
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивный калькулятор ТО и ремонта -->
+    <section class="section section--calculator" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Онлайн-смета</span>
+            <h2 class="section-title">Калькулятор стоимости ТО и ремонта</h2>
+            <p class="section-desc">
+              Укажите класс автомобиля, отметьте популярные работы или добавьте услуги из прайса выше, чтобы получить ориентировочную смету и сразу записаться на удобную дату.
+            </p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Левая часть: выбор класса, популярные чекбоксы, список из прайса -->
+          <div class="calc-config">
+            <div class="calc-panel">
+              <div class="calc-panel-header">
+                <span class="calc-step-num">01</span>
+                <div>
+                  <h3 class="calc-panel-title">Класс автомобиля</h3>
+                  <p class="calc-panel-sub">Коэффициент учитывает объём узлов и трудоёмкость работ</p>
+                </div>
+              </div>
+
+              <div class="vehicle-class-grid" id="vehicle-class-group" role="radiogroup" aria-label="Класс автомобиля">
+                <label class="class-option is-selected">
+                  <input type="radio" name="vehicleClass" value="sedan" data-coef="1" checked />
+                  <span class="class-option-top">
+                    <span class="class-name">Седан / Хэтчбек</span>
+                    <span class="class-coef">×1.0</span>
+                  </span>
+                  <span class="class-examples">Polo, Rio, Octavia, Camry, Focus</span>
+                </label>
+
+                <label class="class-option">
+                  <input type="radio" name="vehicleClass" value="crossover" data-coef="1.25" />
+                  <span class="class-option-top">
+                    <span class="class-name">Кроссовер / Внедорожник</span>
+                    <span class="class-coef">×1.25</span>
+                  </span>
+                  <span class="class-examples">Tiguan, RAV4, Sportage, Prado, X5</span>
+                </label>
+
+                <label class="class-option">
+                  <input type="radio" name="vehicleClass" value="commercial" data-coef="1.45" />
+                  <span class="class-option-top">
+                    <span class="class-name">Микроавтобус / Коммерческий</span>
+                    <span class="class-coef">×1.45</span>
+                  </span>
+                  <span class="class-examples">Transporter, Sprinter, Transit, Largus</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-panel">
+              <div class="calc-panel-header">
+                <span class="calc-step-num">02</span>
+                <div>
+                  <h3 class="calc-panel-title">Популярные базовые работы</h3>
+                  <p class="calc-panel-sub">Быстрый выбор частых операций — синхронизирован с прайс-листом</p>
+                </div>
+              </div>
+
+              <div class="popular-checks-grid" id="popular-works-list"></div>
+            </div>
+
+            <div class="calc-panel">
+              <div class="calc-panel-header calc-panel-header--row">
+                <div class="calc-panel-header-left">
+                  <span class="calc-step-num">03</span>
+                  <div>
+                    <h3 class="calc-panel-title">Выбранные работы из расчёта</h3>
+                    <p class="calc-panel-sub">Базовая цена умножается на коэффициент класса авто</p>
+                  </div>
+                </div>
+                <button type="button" class="text-action-btn" id="clear-calc-btn" hidden>
+                  Очистить всё
+                </button>
+              </div>
+
+              <div class="selected-works-list" id="selected-services-list"></div>
+
+              <div class="selected-works-empty" id="selected-services-empty">
+                <p>Вы пока не выбрали ни одной работы.</p>
+                <p class="selected-works-hint">
+                  Отметьте базовые пункты выше или добавьте услуги в блоке
+                  <a href="#services" class="inline-link">«Услуги и цены»</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая часть: итог + форма заявки -->
+          <aside class="calc-sidebar" id="booking-form-card">
+            <div class="calc-summary-card">
+              <div class="summary-top">
+                <div>
+                  <span class="summary-label">Предварительная смета</span>
+                  <div class="summary-total" id="calc-total">от 0 ₽</div>
+                </div>
+                <span class="summary-coef-badge" id="calc-coef-badge">Коэф. ×1.0</span>
+              </div>
+
+              <div class="summary-stats">
+                <div class="summary-stat">
+                  <span>Выбрано работ</span>
+                  <strong id="calc-items-count">0</strong>
+                </div>
+                <div class="summary-stat">
+                  <span>Время в боксе</span>
+                  <strong id="calc-duration">0 мин</strong>
+                </div>
+                <div class="summary-stat">
+                  <span>Осмотр ходовой</span>
+                  <strong class="text-success">Бесплатно</strong>
+                </div>
+              </div>
+
+              <form class="booking-form" id="booking-form" novalidate>
+                <h3 class="booking-form-title">Оформить заявку на сервис</h3>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-name">Ваше имя *</label>
+                  <input
+                    type="text"
+                    id="booking-name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Например, Алексей"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-phone">Телефон *</label>
+                  <input
+                    type="tel"
+                    id="booking-phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="+7 (999) 123-45-67"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="form-error" id="error-phone" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-car">Марка и модель авто *</label>
+                  <input
+                    type="text"
+                    id="booking-car"
+                    name="car"
+                    class="form-input"
+                    placeholder="Например, Volkswagen Tiguan 2.0"
+                    required
+                  />
+                  <span class="form-error" id="error-car" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Желаемая дата визита *</label>
+                  <input
+                    type="date"
+                    id="booking-date"
+                    name="date"
+                    class="form-input"
+                    required
+                  />
+                  <span class="form-error" id="error-date" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-comment">Комментарий (необязательно)</label>
+                  <textarea
+                    id="booking-comment"
+                    name="comment"
+                    class="form-input form-textarea"
+                    rows="2"
+                    placeholder="Симптомы, пробег или удобное время заезда"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-lg">
+                  Записаться на расчёт и ремонт
+                </button>
+                <p class="form-disclaimer">
+                  Нажимая кнопку, вы соглашаетесь на обработку контактных данных для подтверждения записи.
+                </p>
+              </form>
+
+              <!-- Экран подтверждения заявки -->
+              <div class="booking-success" id="booking-success" hidden>
+                <div class="success-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="success-badge">Заявка принята</span>
+                <h3 class="success-title">Номер заявки: <span id="success-order-id">GP-2026-0000</span></h3>
+                <p class="success-text">
+                  Мастер-приёмщик свяжется с вами в течение 10 минут для подтверждения времени заезда в бокс.
+                </p>
+
+                <dl class="success-details" id="success-details"></dl>
+
+                <button type="button" class="btn btn-secondary btn-full" id="booking-reset-btn">
+                  Создать новый расчёт
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок доверия и этапов работы -->
+    <section class="section section--advantages" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Как мы работаем</span>
+            <h2 class="section-title">4 прозрачных этапа без навязанных услуг</h2>
+            <p class="section-desc">
+              Каждый автомобиль проходит единый регламент приёмки, фотофиксации и контроля качества перед выдачей.
+            </p>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Бесплатный осмотр</h3>
+            <p class="step-text">
+              Принимаем автомобиль, проверяем ходовую часть на подъёмнике и считываем коды ошибок в присутствии владельца.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Согласование точной сметы</h3>
+            <p class="step-text">
+              Фиксируем список обязательных и рекомендованных работ, подбираем оригинал или проверенный аналог и утверждаем бюджет.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Ремонт с фотоотчётом</h3>
+            <p class="step-text">
+              Мастер присылает фото и короткие видео скрытых дефектов, замеры износа и новые запчасти прямо в WhatsApp или Telegram.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Гарантия и выдача авто</h3>
+            <p class="step-text">
+              Проводим контрольную поездку, выдаём заказ-наряд с гарантией 12 месяцев и возвращаем старые детали по запросу.
+            </p>
+          </li>
+        </ol>
+
+        <div class="trust-pillars">
+          <div class="pillar-card">
+            <h3 class="pillar-title">Собственный склад расходников</h3>
+            <p class="pillar-text">Масла, фильтры, колодки и ремни в наличии — не нужно ждать доставку 2–3 дня.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-title">Дилерское оборудование</h3>
+            <p class="pillar-text">3D-стенд развал-схождения Hunter, сканеры Bosch и Launch, динамометрический инструмент.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-title">Комфортная клиентская зона</h3>
+            <p class="pillar-text">Панорамное окно в ремзону, быстрый Wi-Fi, кофе и розетки для работы с ноутбуком.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы клиентов -->
+    <section class="section section--reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Реальные визиты</span>
+            <h2 class="section-title">Отзывы автовладельцев</h2>
+            <p class="section-desc">
+              Более 70% клиентов приезжают к нам повторно на плановое обслуживание и рекомендуют сервис знакомым.
+            </p>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-header">
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">ДК</span>
+                <div>
+                  <h3 class="review-name">Дмитрий Ковалёв</h3>
+                  <span class="review-car">Skoda Octavia A7 · 1.8 TSI</span>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                ★★★★★
+              </div>
+            </div>
+            <p class="review-text">
+              «Делал большое ТО на 90 000 км и менял передние тормозные диски с колодками. Смета из калькулятора на сайте совпала с итоговым чеком рубль в рубль. Понравилось, что мастер прислал фото состояния сайлентблоков и честно сказал, что менять их ещё рано — доходят до следующего сезона.»
+            </p>
+            <div class="review-meta">
+              <span>Плановое ТО и тормоза</span>
+              <span>Ноябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-header">
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">ЕМ</span>
+                <div>
+                  <h3 class="review-name">Елена Морозова</h3>
+                  <span class="review-car">Mazda CX-5 · 2.5 AWD</span>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                ★★★★★
+              </div>
+            </div>
+            <p class="review-text">
+              «Загорелся Check Engine и появилась лёгкая вибрация на холостых. В другом месте сразу предложили дорогой ремонт, здесь же за 40 минут нашли подсос воздуха и заменили уплотнитель впускного коллектора. Всё показали на месте, отдали машину в тот же вечер.»
+            </p>
+            <div class="review-meta">
+              <span>Компьютерная диагностика</span>
+              <span>Октябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-header">
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">АС</span>
+                <div>
+                  <h3 class="review-name">Артём Сафронов</h3>
+                  <span class="review-car">VW Transporter T6 · Коммерческий</span>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="Оценка 5 из 5">
+                ★★★★★
+              </div>
+            </div>
+            <p class="review-text">
+              «Обслуживаем здесь два рабочих фургона. Высокие подъёмники берут длинную базу без проблем, запчасти подбирают быстро и дают нормальные закрывающие документы. После переборки передней подвески и 3D-развала машина идёт ровно, как новая.»
+            </p>
+            <div class="review-meta">
+              <span>Ходовая и 3D развал-схождение</span>
+              <span>Октябрь 2026</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты и схема проезда -->
+    <section class="section section--contacts" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Ждём вас в боксе</span>
+            <h2 class="section-title">Контакты и схема проезда</h2>
+            <p class="section-desc">
+              Удобный заезд с Промышленной улицы, бесплатная охраняемая парковка у приёмки на 14 автомобилей.
+            </p>
+          </div>
+        </div>
+
+        <div class="contacts-layout">
+          <div class="contacts-card">
+            <div class="contact-item">
+              <span class="contact-label">Адрес автосервиса</span>
+              <p class="contact-value" id="service-address">
+                г. Москва, ул. Промышленная, д. 18, стр. 2 (заезд через КПП №2)
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" id="copy-address-btn">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="2" />
+                  <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                </svg>
+                Скопировать адрес
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">График работы</span>
+              <p class="contact-value">Ежедневно с 08:30 до 21:00</p>
+              <span class="contact-note">Приём автомобилей по записи и в порядке живой очереди при наличии свободного поста</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Телефон приёмки</span>
+              <a class="contact-phone" href="tel:+74956428815">+7 (495) 642-88-15</a>
+              <span class="contact-note">Отдел запчастей и консультации мастеров — доб. 2</span>
+            </div>
+
+            <div class="contact-coordinates">
+              <span>Координаты для навигатора:</span>
+              <code>55.641820, 37.654210</code>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-card-header">
+              <span class="map-title">Схема подъезда к боксам №1–6</span>
+              <span class="map-legend">
+                <span class="legend-dot"></span> Маршрут заезда
+              </span>
+            </div>
+
+            <div class="map-svg-wrap">
+              <svg
+                viewBox="0 0 600 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Схема проезда к автосервису ГаражПро на улице Промышленная, дом 18, строение 2"
+              >
+                <!-- Фон карты -->
+                <rect width="600" height="360" rx="12" fill="#13171E" />
+
+                <!-- Кварталы / промзона -->
+                <rect x="24" y="24" width="145" height="90" rx="8" fill="#1B2029" stroke="#28303D" />
+                <rect x="24" y="185" width="145" height="145" rx="8" fill="#1B2029" stroke="#28303D" />
+                <rect x="240" y="24" width="335" height="90" rx="8" fill="#1B2029" stroke="#28303D" />
+
+                <!-- Дороги -->
+                <!-- Проектируемый проезд (вертикаль) -->
+                <rect x="180" y="0" width="46" height="360" fill="#232A36" />
+                <line x1="203" y1="8" x2="203" y2="352" stroke="#475569" stroke-width="2" stroke-dasharray="10 8" />
+
+                <!-- ул. Промышленная (горизонталь) -->
+                <rect x="0" y="128" width="600" height="44" fill="#232A36" />
+                <line x1="8" y1="150" x2="592" y2="150" stroke="#475569" stroke-width="2" stroke-dasharray="10 8" />
+
+                <!-- Подписи улиц -->
+                <text x="86" y="154" fill="#CBD5E1" font-size="12" font-weight="600" font-family="Manrope, sans-serif" text-anchor="middle">
+                  ул. Промышленная
+                </text>
+                <text x="480" y="154" fill="#94A3B8" font-size="11" font-family="Manrope, sans-serif" text-anchor="middle">
+                  в сторону Каширского ш. →
+                </text>
+                <text
+                  x="203"
+                  y="278"
+                  fill="#94A3B8"
+                  font-size="11"
+                  font-family="Manrope, sans-serif"
+                  text-anchor="middle"
+                  transform="rotate(-90 203 278)"
+                >
+                  Проектируемый проезд
+                </text>
+
+                <!-- Территория СТО -->
+                <rect x="248" y="192" width="324" height="142" rx="10" fill="#1A2029" stroke="#334155" stroke-width="1.5" />
+
+                <!-- Гостевая парковка -->
+                <rect x="266" y="210" width="112" height="54" rx="6" fill="#141820" stroke="#475569" stroke-dasharray="4 3" />
+                <text x="322" y="234" fill="#CBD5E1" font-size="11" font-weight="700" font-family="Manrope, sans-serif" text-anchor="middle">
+                  ПАРКОВКА (P)
+                </text>
+                <text x="322" y="250" fill="#94A3B8" font-size="10" font-family="Manrope, sans-serif" text-anchor="middle">
+                  14 мест для клиентов
+                </text>
+
+                <!-- Здание боксов -->
+                <rect x="398" y="208" width="154" height="108" rx="8" fill="#222A36" stroke="#F97316" stroke-width="2" />
+                <text x="475" y="236" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Manrope, sans-serif" text-anchor="middle">
+                  ГаражПро
+                </text>
+                <text x="475" y="254" fill="#FBBF24" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle">
+                  БОКСЫ 01 — 06
+                </text>
+
+                <!-- Ворота боксов -->
+                <rect x="412" y="272" width="24" height="32" rx="3" fill="#141820" stroke="#64748B" />
+                <rect x="442" y="272" width="24" height="32" rx="3" fill="#141820" stroke="#64748B" />
+                <rect x="472" y="272" width="24" height="32" rx="3" fill="#141820" stroke="#64748B" />
+                <rect x="502" y="272" width="36" height="32" rx="3" fill="#F97316" fill-opacity="0.18" stroke="#F97316" />
+                <text x="520" y="291" fill="#F97316" font-size="9" font-weight="700" font-family="Manrope, sans-serif" text-anchor="middle">
+                  ОФИС
+                </text>
+
+                <!-- КПП №2 -->
+                <rect x="278" y="168" width="64" height="22" rx="4" fill="#F97316" />
+                <text x="310" y="183" fill="#111418" font-size="11" font-weight="800" font-family="Manrope, sans-serif" text-anchor="middle">
+                  КПП №2
+                </text>
+
+                <!-- Ориентир АЗС -->
+                <rect x="266" y="46" width="98" height="44" rx="6" fill="#222936" stroke="#334155" />
+                <text x="315" y="66" fill="#CBD5E1" font-size="11" font-weight="700" font-family="Manrope, sans-serif" text-anchor="middle">
+                  АЗС / Мойка
+                </text>
+                <text x="315" y="80" fill="#64748B" font-size="9" font-family="Manrope, sans-serif" text-anchor="middle">
+                  ориентир
+                </text>
+
+                <!-- Стрелка маршрута заезда -->
+                <path
+                  d="M28 150H295C305 150 310 156 310 166V198C310 205 316 208 322 208"
+                  stroke="#F97316"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="7 5"
+                />
+                <circle cx="322" cy="208" r="5" fill="#F97316" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-title">ГаражПро</span>
+        <span class="footer-copy">© <span id="footer-year">2026</span> Городской автосервис полного цикла. Все права защищены.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#advantages">Этапы работ</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast-уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <span id="toast-message">Адрес скопирован в буфер обмена</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

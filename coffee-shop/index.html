@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мадлен — уютная городская кондитерская-кофейня</title>
+  <meta name="description" content="Городская кондитерская-кофейня «Мадлен»: свежие круассаны на фермерском масле, авторские эклеры и десерты, спешелти-кофе. Предзаказ без очереди и бронь столиков." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Мадлен — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="#F8E7E8" stroke="#E5B9BE" stroke-width="1.5"/>
+            <path d="M20 9C14.5 9 11 13.5 11 19.2C11 24.4 14.9 29 20 29C25.1 29 29 24.4 29 19.2C29 13.5 25.5 9 20 9Z" fill="#E8B888" stroke="#5B3F31" stroke-width="1.4"/>
+            <path d="M20 11.5V27.5M15.8 13.2L17.6 27.2M24.2 13.2L22.4 27.2M12.8 16.8L15.4 25.8M27.2 16.8L24.6 25.8" stroke="#5B3F31" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Мадлен</span>
+          <span class="brand-sub">кондитерская • кофейня</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#showcase">Витрина дня</a>
+        <a href="#about">О кофейне</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-soft btn-sm hide-mobile">Забронировать</a>
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-label="Открыть корзину предзаказа">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7Z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span>Предзаказ</span>
+          <span class="cart-pill" id="cart-count">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#menu" class="mobile-nav-link">Меню и предзаказ</a>
+        <a href="#showcase" class="mobile-nav-link">Витрина дня</a>
+        <a href="#about" class="mobile-nav-link">О кофейне</a>
+        <a href="#booking" class="mobile-nav-link">Бронь столика</a>
+        <a href="#contacts" class="mobile-nav-link">Контакты и карта</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-blobs" aria-hidden="true">
+        <span class="blob blob-rose"></span>
+        <span class="blob blob-sage"></span>
+        <span class="blob blob-butter"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Свежая выпечка с 07:30 • Спешелти-зерно
+          </div>
+          <h1>Тёплое утро начинается с <em>аромата кофе</em> и хрустящей корочки</h1>
+          <p class="hero-lead">
+            Уютная городская кондитерская-кофейня в тихом переулке: слоёные круассаны на фермерском масле, нежные эклеры, завтраки весь день и спешелти-кофе светлой обжарки.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary btn-lg">Выбрать в меню</a>
+            <a href="#booking" class="btn btn-outline btn-lg">Забронировать столик</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-chip">
+              <span class="meta-icon" aria-hidden="true">🥐</span>
+              <div>
+                <strong>Из печи каждые 2 часа</strong>
+                <span>Следующая партия круассанов в 10:40</span>
+              </div>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-icon" aria-hidden="true">🏷️</span>
+              <div>
+                <strong>Промокод UTRO10</strong>
+                <span>Скидка 10% на предзаказ с собой</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="images/hero-coffee-pastry.jpg" alt="Капучино с латте-артом и свежий миндальный круассан на утреннем столе кофейни Мадлен" />
+          </div>
+
+          <div class="floating-card floating-top">
+            <div class="floating-badge">Хит утра</div>
+            <div class="floating-title">Миндальный круассан</div>
+            <div class="floating-row">
+              <span class="floating-price">290 ₽</span>
+              <button type="button" class="btn-mini-add" data-quick-add="almond-croissant">+ В заказ</button>
+            </div>
+          </div>
+
+          <div class="floating-card floating-bottom">
+            <div class="stars" aria-label="Рейтинг 4.9 из 5">★★★★★</div>
+            <div class="floating-rating"><strong>4.9</strong> • 640+ тёплых отзывов</div>
+            <div class="floating-sub">Pet-friendly • Wi-Fi и розетки</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights" aria-label="Наши особенности">
+      <div class="container highlights-grid">
+        <article class="highlight-card card-rose">
+          <div class="highlight-icon" aria-hidden="true">🧈</div>
+          <h3>Фермерское масло 82,5%</h3>
+          <p>Слоим тесто вручную на натуральном сливочном масле с добавлением мадагаскарской ванили и бельгийского шоколада.</p>
+        </article>
+        <article class="highlight-card card-sage">
+          <div class="highlight-icon" aria-hidden="true">☕</div>
+          <h3>Спешелти и альтернатива</h3>
+          <p>Готовим на зерне Эфиопии и Колумбии. В наличии овсяное, миндальное, кокосовое и безлактозное молоко.</p>
+        </article>
+        <article class="highlight-card card-butter">
+          <div class="highlight-icon" aria-hidden="true">🥖</div>
+          <h3>Свежесть на витрине</h3>
+          <p>Выпекаем небольшими партиями в течение всего дня — вы всегда получаете тёплый и воздушный десерт.</p>
+        </article>
+        <article class="highlight-card card-lavender">
+          <div class="highlight-icon" aria-hidden="true">🌿</div>
+          <h3>Уют для встреч и работы</h3>
+          <p>28 посадочных мест, мягкие диваны, солнечные окна во дворик, розетки у каждого стола и угощения для собак.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Menu -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Меню и предзаказ</span>
+          <div class="section-title-row">
+            <div>
+              <h2>Свежая выпечка, десерты и кофе</h2>
+              <p class="section-sub">Соберите предзаказ заранее — мы приготовим напитки точно к вашему приходу, без ожидания у стойки.</p>
+            </div>
+            <div class="menu-search-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input type="search" id="menu-search" placeholder="Найти по вкусу: фисташка, раф, матча..." aria-label="Поиск по меню" />
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="category-tabs" role="tablist" aria-label="Категории меню">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">Всё меню</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="coffee">Кофе</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="seasonal">Сезонные напитки</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pastry">Выпечка</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="dessert">Десерты</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="breakfast">Завтраки</button>
+          </div>
+
+          <div class="trait-filters" aria-label="Фильтры по особенностям">
+            <button type="button" class="chip-btn" data-trait="hit">★ Хит витрины</button>
+            <button type="button" class="chip-btn" data-trait="warm">🔥 Тёплое из печи</button>
+            <button type="button" class="chip-btn" data-trait="plant">🌱 Можно на растительном</button>
+            <button type="button" class="chip-btn" data-trait="sugarfree">🍯 Без белого сахара</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+        <div class="menu-empty" id="menu-empty" hidden>
+          <div class="empty-emoji" aria-hidden="true">🥐</div>
+          <h3>По этому запросу ничего не нашлось</h3>
+          <p>Попробуйте сбросить фильтры или поискать другое сочетание вкусов.</p>
+          <button type="button" class="btn btn-soft" id="reset-filters-btn">Показать всё меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase & Baking Schedule -->
+    <section id="showcase" class="section showcase-section">
+      <div class="container showcase-grid">
+        <div class="showcase-media">
+          <div class="showcase-card-photo large">
+            <img src="images/pastry-showcase.jpg" alt="Витрина с фисташковыми эклерами, ягодными тарталетками и тёплыми мадленками" />
+            <div class="photo-caption">
+              <span>Витрина кондитерской</span>
+              <strong>Эклеры, тарты и мадленки ручной работы</strong>
+            </div>
+          </div>
+          <div class="showcase-bottom-row">
+            <div class="showcase-card-photo small">
+              <img src="images/seasonal-drinks.jpg" alt="Айс фисташковая матча, лавандовый раф и баскский чизкейк" />
+            </div>
+            <div class="combo-offer">
+              <span class="combo-badge">Сет «Нежное утро» • −15%</span>
+              <h3>Капучино 300 мл + Миндальный круассан</h3>
+              <p>Идеальная пара к завтраку или с собой по дороге на работу.</p>
+              <div class="combo-footer">
+                <div class="combo-prices">
+                  <span class="price-now">493 ₽</span>
+                  <span class="price-old">580 ₽</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="add-combo-btn">+ В предзаказ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-schedule">
+          <span class="section-kicker">Витрина дня</span>
+          <h2>Когда что вынимаем из печи</h2>
+          <p class="section-sub">Мы не храним выпечку со вчерашнего дня. В 21:00 делаем скидку 30% на остаток витрины, чтобы каждое утро начинать со свежей партии.</p>
+
+          <ul class="baking-timeline">
+            <li class="timeline-item">
+              <span class="time-pill">07:30</span>
+              <div>
+                <strong>Классические и миндальные круассаны, улитки с кардамоном</strong>
+                <p>Первая тёплая партия к открытию кофейни.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="time-pill">10:00</span>
+              <div>
+                <strong>Ванильные мадленки, фисташковые эклеры и ягодные тарты</strong>
+                <p>Идеально к позднему завтраку и встрече с подругами.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="time-pill">13:00</span>
+              <div>
+                <strong>Сырные киши, бриоши с лососем и круассаны с песто</strong>
+                <p>Сытные позиции к обеденному перерыву.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="time-pill">16:00</span>
+              <div>
+                <strong>Медовые кексы, брауни с вишней и вторая партия булочек с корицей</strong>
+                <p>К вечернему какао, чаю с облепихой и уютным беседам.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Reviews -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo-wrap" aria-label="Уютный интерьер кофейни Мадлен">
+            <svg viewBox="0 0 600 495" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация светлого зала кофейни Мадлен с арочными окнами, пастельными креслами и витриной">
+              <rect width="600" height="495" fill="#F9F2E8"/>
+              <!-- Wainscoting & wall -->
+              <rect y="330" width="600" height="165" fill="#EFE4D6"/>
+              <line x1="0" y1="330" x2="600" y2="330" stroke="#DFD0BE" stroke-width="3"/>
+              <!-- Arched French window -->
+              <path d="M90 330V155C90 92 141 42 204 42C267 42 318 92 318 155V330H90Z" fill="#DCEAF0" stroke="#FFFDF9" stroke-width="10"/>
+              <line x1="204" y1="42" x2="204" y2="330" stroke="#FFFDF9" stroke-width="6"/>
+              <line x1="90" y1="185" x2="318" y2="185" stroke="#FFFDF9" stroke-width="6"/>
+              <!-- Morning sunbeam -->
+              <polygon points="95,185 313,185 455,495 160,495" fill="#FDF2DC" fill-opacity="0.52"/>
+              <!-- Shelves on right wall -->
+              <rect x="372" y="132" width="168" height="10" rx="5" fill="#D4B28C"/>
+              <rect x="372" y="206" width="168" height="10" rx="5" fill="#D4B28C"/>
+              <rect x="392" y="96" width="28" height="36" rx="6" fill="#E8B4B8"/>
+              <rect x="430" y="102" width="24" height="30" rx="5" fill="#A8C3A0"/>
+              <circle cx="496" cy="112" r="18" fill="#FFFDF9" stroke="#D4B28C" stroke-width="2"/>
+              <rect x="396" y="172" width="44" height="34" rx="6" fill="#E6B87D"/>
+              <rect x="456" y="178" width="62" height="28" rx="6" fill="#F8E6E8"/>
+              <!-- Pendant lamps -->
+              <line x1="172" y1="0" x2="172" y2="74" stroke="#5F4E43" stroke-width="2"/>
+              <path d="M144 96C144 78 156 68 172 68C188 68 200 78 200 96H144Z" fill="#E8B4B8"/>
+              <line x1="435" y1="0" x2="435" y2="54" stroke="#5F4E43" stroke-width="2"/>
+              <path d="M409 74C409 58 421 48 435 48C449 48 461 58 461 74H409Z" fill="#EBD09B"/>
+              <!-- Olive plant -->
+              <rect x="498" y="346" width="54" height="58" rx="12" fill="#E8C7B7"/>
+              <path d="M525 346C525 305 516 266 504 236M525 322C536 290 548 260 554 242" stroke="#6E7F5E" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="496" cy="242" rx="12" ry="6" transform="rotate(-24 496 242)" fill="#9AB892"/>
+              <ellipse cx="520" cy="260" rx="12" ry="6" transform="rotate(20 520 260)" fill="#A8C3A0"/>
+              <ellipse cx="552" cy="246" rx="12" ry="6" transform="rotate(18 552 246)" fill="#9AB892"/>
+              <ellipse cx="536" cy="284" rx="12" ry="6" transform="rotate(-18 536 284)" fill="#A8C3A0"/>
+              <!-- Pastel chairs & bistro table -->
+              <rect x="118" y="328" width="66" height="52" rx="22" fill="#E8B4B8"/>
+              <rect x="128" y="376" width="8" height="48" rx="4" fill="#8C6D58"/>
+              <rect x="166" y="376" width="8" height="48" rx="4" fill="#8C6D58"/>
+              <rect x="330" y="328" width="66" height="52" rx="22" fill="#A8C3A0"/>
+              <rect x="340" y="376" width="8" height="48" rx="4" fill="#8C6D58"/>
+              <rect x="378" y="376" width="8" height="48" rx="4" fill="#8C6D58"/>
+              <!-- Round oak table -->
+              <rect x="252" y="346" width="12" height="84" rx="6" fill="#8C6D58"/>
+              <ellipse cx="258" cy="432" rx="46" ry="10" fill="#B89778"/>
+              <ellipse cx="258" cy="346" rx="92" ry="16" fill="#FFFDF9" stroke="#DFC8B0" stroke-width="4"/>
+              <!-- Coffee cups and pastry cloche on table -->
+              <rect x="208" y="324" width="26" height="20" rx="7" fill="#F8E6E8" stroke="#5B3F31" stroke-width="1.5"/>
+              <path d="M234 328C240 328 240 339 234 339" stroke="#5B3F31" stroke-width="1.5"/>
+              <ellipse cx="272" cy="340" rx="22" ry="6" fill="#E6B87D"/>
+              <path d="M254 340C254 324 290 324 290 340" fill="#EBF4F7" fill-opacity="0.72" stroke="#C6D7DE" stroke-width="1.5"/>
+              <circle cx="272" cy="323" r="4" fill="#C6D7DE"/>
+            </svg>
+          </div>
+          <div class="about-copy">
+            <span class="section-kicker">О нашей кофейне</span>
+            <h2>Место, где можно выдохнуть и никуда не спешить</h2>
+            <p>
+              «Мадлен» появилась из любви к неспешным утренним ритуалам: когда за окном тихий городской дворик, на блюдце лежит ещё тёплая ракушка-мадлен с цедрой лимона, а в чашке — сливочный раф без приторности.
+            </p>
+            <p>
+              Наш шеф-кондитер Анна готовит кремы на натуральных ягодных пюре и сливках, а бариста настраивают помол каждое утро под погоду и влажность. Можно прийти с ноутбуком, книгой или собакой — мы всегда рады гостям.
+            </p>
+            <div class="about-stats">
+              <div class="stat-box">
+                <strong>14 видов</strong>
+                <span>выпечки на витрине ежедневно</span>
+              </div>
+              <div class="stat-box">
+                <strong>4 вида</strong>
+                <span>альтернативного молока</span>
+              </div>
+              <div class="stat-box">
+                <strong>07:30</strong>
+                <span>открываем двери в будни</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" aria-label="Отзывы гостей">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>«Самые нежные фисташковые эклеры в городе и очень мягкий пастельный интерьер. Беру здесь предзаказ перед офисом — всё готово минута в минуту.»</p>
+            <div class="review-author">
+              <span class="avatar av-rose">Д</span>
+              <div>
+                <strong>Дарья С.</strong>
+                <span>Постоянный гость</span>
+              </div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>«Очень уютно поработать пару часов у окна: быстрый Wi-Fi, негромкий джаз, вкусный фильтр и сырный киш просто тает во рту.»</p>
+            <div class="review-author">
+              <span class="avatar av-sage">А</span>
+              <div>
+                <strong>Алексей К.</strong>
+                <span>Дизайнер</span>
+              </div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>«Праздновали здесь небольшой девичник — заранее забронировали диванчик у стены, бариста подписали стаканчики и принесли мадленки со свечкой.»</p>
+            <div class="review-author">
+              <span class="avatar av-butter">М</span>
+              <div>
+                <strong>Марина Л.</strong>
+                <span>Гостья выходного дня</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Reservation -->
+    <section id="booking" class="section booking-section">
+      <div class="container booking-card">
+        <div class="booking-info">
+          <span class="section-kicker">Бронирование столика</span>
+          <h2>Забронируйте любимое место заранее</h2>
+          <p>В выходные и утренние часы столики у окна быстро занимают. Оставьте бронь за 30 секунд — мы придержим место на 20 минут и подготовим всё к вашему визиту.</p>
+
+          <div class="zone-cards">
+            <div class="zone-pill">
+              <strong>🪟 У панорамного окна</strong>
+              <span>Много дневного света и вид на тихий дворик</span>
+            </div>
+            <div class="zone-pill">
+              <strong>🛋️ Мягкие диваны</strong>
+              <span>Для встреч компанией от 2 до 5 гостей</span>
+            </div>
+            <div class="zone-pill">
+              <strong>💻 Тихая зона с розетками</strong>
+              <span>Удобно для чтения и работы с ноутбуком</span>
+            </div>
+            <div class="zone-pill">
+              <strong>🌿 Уютная веранда</strong>
+              <span>Пледы, гирлянды и зелень во дворе</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-row-2">
+            <label class="field">
+              <span>Ваше имя</span>
+              <input type="text" name="name" id="book-name" placeholder="Например, Софья" required />
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input type="tel" name="phone" id="book-phone" placeholder="+7 (999) 123-45-67" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Дата визита</span>
+              <input type="date" name="date" id="book-date" required />
+            </label>
+            <label class="field">
+              <span>Количество гостей</span>
+              <select name="guests" id="book-guests">
+                <option value="1 гость">1 гость</option>
+                <option value="2 гостя" selected>2 гостя</option>
+                <option value="3 гостя">3 гостя</option>
+                <option value="4 гостя">4 гостя</option>
+                <option value="5–6 гостей">5–6 гостей</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Удобное время</span>
+            <div class="time-slots" id="time-slots" role="radiogroup" aria-label="Время бронирования">
+              <button type="button" class="slot-btn" data-time="09:00">09:00</button>
+              <button type="button" class="slot-btn active" data-time="11:00">11:00</button>
+              <button type="button" class="slot-btn" data-time="13:30">13:30</button>
+              <button type="button" class="slot-btn" data-time="16:00">16:00</button>
+              <button type="button" class="slot-btn" data-time="18:30">18:30</button>
+              <button type="button" class="slot-btn" data-time="20:00">20:00</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Зона зала</span>
+            <select name="zone" id="book-zone">
+              <option value="У панорамного окна">У панорамного окна</option>
+              <option value="Мягкие диваны">Мягкие диваны</option>
+              <option value="Тихая зона с розетками">Тихая зона с розетками</option>
+              <option value="Уютная веранда">Уютная веранда</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Пожелания (необязательно)</span>
+            <textarea name="note" id="book-note" rows="2" placeholder="Например: будем с маленькой собачкой, нужен детский стульчик или свечка в десерт"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Подтвердить бронь столика</button>
+          <p class="form-note">Подтверждение придёт в SMS или Telegram в течение 2 минут.</p>
+        </form>
+
+        <div class="booking-success" id="booking-success" hidden>
+          <div class="success-badge">✓ Столик забронирован</div>
+          <h3 id="booking-success-title">Ждём вас в «Мадлен»!</h3>
+          <p id="booking-success-details"></p>
+          <div class="booking-code-box">
+            Номер брони: <strong id="booking-ref">#ML-204</strong>
+          </div>
+          <button type="button" class="btn btn-soft" id="booking-another-btn">Изменить или создать новую бронь</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Map -->
+    <section id="contacts" class="section contacts-section">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <span class="section-kicker">Как нас найти</span>
+          <h2>Загляните на чашку кофе</h2>
+          <p class="section-sub">Мы находимся в тихом зелёном дворике в 3 минутах от метро. Заходите по пути на работу или задержитесь на неспешный завтрак.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-label">Адрес</span>
+              <div class="contact-value-row">
+                <strong>ул. Большая Никитская, 24, стр. 2 (вход через арку во двор)</strong>
+                <button type="button" class="btn-copy" id="copy-address-btn">Скопировать</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Режим работы</span>
+              <strong>Пн–Пт 07:30 — 22:00 • Сб–Вс 08:30 — 22:30</strong>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Телефон и предзаказы</span>
+              <strong><a href="tel:+74951234567">+7 (495) 123-45-67</a></strong>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Мессенджеры</span>
+              <div class="social-pills">
+                <a href="#booking" class="social-pill" data-toast="Открыт канал @madlen_bakery в Telegram">Telegram @madlen_bakery</a>
+                <a href="#menu" class="social-pill" data-toast="Подписка на меню дня оформлена">Меню дня в боте</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card" aria-label="Схема прохода к кофейне Мадлен">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="cafe-map-svg">
+            <rect width="520" height="360" rx="24" fill="#F5EDE3"/>
+            <!-- Soft park / courtyard blocks -->
+            <rect x="28" y="28" width="140" height="110" rx="18" fill="#E8EFE3"/>
+            <rect x="330" y="210" width="160" height="120" rx="18" fill="#E8EFE3"/>
+            <rect x="195" y="160" width="115" height="90" rx="14" fill="#EFE4D6"/>
+            <!-- Streets -->
+            <path d="M0 148H520" stroke="#FFFDF9" stroke-width="26"/>
+            <path d="M180 0V360" stroke="#FFFDF9" stroke-width="22"/>
+            <path d="M350 0V360" stroke="#FFFDF9" stroke-width="18"/>
+            <path d="M0 285H520" stroke="#FFFDF9" stroke-width="18"/>
+            <!-- Walking route -->
+            <path d="M98 285H180V148H252V195" stroke="#C86D78" stroke-width="3.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+            <!-- Street labels -->
+            <text x="200" y="152" fill="#8C7768" font-family="Manrope, sans-serif" font-size="11" font-weight="600">ул. Большая Никитская</text>
+            <text x="165" y="95" fill="#8C7768" font-family="Manrope, sans-serif" font-size="10" font-weight="600" transform="rotate(-90 165 95)">Тихий переулок</text>
+            <!-- Metro station -->
+            <circle cx="92" cy="285" r="18" fill="#FFFDF9" stroke="#A8C3A0" stroke-width="3"/>
+            <text x="92" y="290" text-anchor="middle" fill="#466841" font-family="Manrope, sans-serif" font-size="13" font-weight="800">М</text>
+            <rect x="36" y="310" width="118" height="26" rx="13" fill="#FFFDF9"/>
+            <text x="95" y="327" text-anchor="middle" fill="#4B3B31" font-family="Manrope, sans-serif" font-size="11" font-weight="700">м. Арбатская • 3 мин</text>
+            <!-- Cafe pin -->
+            <circle cx="252" cy="195" r="34" fill="#E8B4B8" fill-opacity="0.28"/>
+            <circle cx="252" cy="195" r="18" fill="#C86D78" stroke="#FFFDF9" stroke-width="3"/>
+            <text x="252" y="200" text-anchor="middle" fill="#FFFDF9" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700">М</text>
+            <rect x="190" y="220" width="128" height="30" rx="15" fill="#2F241D"/>
+            <text x="254" y="239" text-anchor="middle" fill="#FAF6F0" font-family="Manrope, sans-serif" font-size="11.5" font-weight="700">Мадлен • д. 24, стр. 2</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Мадлен</div>
+        <p>Уютная городская кондитерская-кофейня. Свежая выпечка и спешелти-кофе каждый день.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Меню</a>
+        <a href="#showcase">Витрина дня</a>
+        <a href="#about">О кофейне</a>
+        <a href="#booking">Бронь столика</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="footer-meta">
+        <span>Ежедневно с 07:30</span>
+        <span>Промокод на первый заказ: <strong>UTRO10</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-over Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина предзаказа" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Ваш предзаказ</h3>
+        <p class="drawer-sub">Приготовим точно к нужному времени</p>
+      </div>
+      <button type="button" class="drawer-close" id="cart-close-btn" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cart-body">
+      <!-- Empty state -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon" aria-hidden="true">🥐</div>
+        <h4>Корзина пока пуста</h4>
+        <p>Добавьте тёплую выпечку, десерт или любимый кофе из меню — мы соберём заказ без очереди.</p>
+        <a href="#menu" class="btn btn-soft" id="cart-browse-btn">Перейти в меню</a>
+      </div>
+
+      <!-- Items & checkout -->
+      <div id="cart-filled" hidden>
+        <ul class="cart-items" id="cart-items-list"></ul>
+
+        <div class="promo-box">
+          <label for="promo-input" class="sr-only">Промокод</label>
+          <input type="text" id="promo-input" placeholder="Промокод (например, UTRO10)" />
+          <button type="button" class="btn btn-soft btn-sm" id="apply-promo-btn">Применить</button>
+        </div>
+        <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Позиции</span>
+            <span id="cart-subtotal">0 ₽</span>
+          </div>
+          <div class="summary-row discount-row" id="cart-discount-row" hidden>
+            <span>Скидка по промокоду</span>
+            <span id="cart-discount-val">−0 ₽</span>
+          </div>
+          <div class="summary-row total-row">
+            <strong>Итого к оплате при получении</strong>
+            <strong id="cart-total">0 ₽</strong>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="checkout-toggle">
+            <button type="button" class="mode-btn active" data-mode="С собой">С собой</button>
+            <button type="button" class="mode-btn" data-mode="В зале">За столиком</button>
+          </div>
+
+          <label class="field">
+            <span>Когда приготовить?</span>
+            <select id="pickup-time">
+              <option value="Через 15 минут">Через 15 минут</option>
+              <option value="Через 30 минут" selected>Через 30 минут</option>
+              <option value="Через 1 час">Через 1 час</option>
+              <option value="К открытию завтра (07:45)">К открытию завтра (07:45)</option>
+            </select>
+          </label>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" id="order-name" placeholder="Анна" required />
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input type="tel" id="order-phone" placeholder="+7 (999) 000-00-00" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Комментарий бариста</span>
+            <input type="text" id="order-note" placeholder="Например: без корицы, погорячее" />
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Оформить предзаказ</button>
+        </form>
+      </div>
+
+      <!-- Order confirmation -->
+      <div class="order-success" id="order-success" hidden>
+        <div class="success-badge">✓ Заказ передан на бар</div>
+        <h3>Спасибо! Заказ <span id="order-ref">#M-408</span> принят</h3>
+        <p id="order-success-desc"></p>
+        <button type="button" class="btn btn-soft btn-full" id="new-order-btn">Сделать ещё один заказ</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
